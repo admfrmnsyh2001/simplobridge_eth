@@ -1,0 +1,11 @@
+# Berisi password MQTT asli — jangan di-push (repo public).
+# Salin dari config.example.h / data/config.example.json lalu isi sendiri.
+config.h
+data/config.json
+data/config0.json
+data/config2.json
+data/config_demoluckey.json
+
+# Log & artefak
+debug.log
+mkfatfs.bin

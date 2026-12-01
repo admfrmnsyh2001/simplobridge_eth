@@ -1,0 +1,10 @@
+Wajib Custom partition (FFAT)
+
+Manage Libraries (Library Manager)
+Cari NimBLE-Arduino -- pilih 1.4.3 (atau 1.4.2) 
+
+Boards Manager - ESP32 by espressif -- pake ver 3.3.6
+
+
+copy file arduino-ffat-upload-1.0.1.vsix ke C:\Users\Anand\.arduinoIDE\plugins
+ekstrak mkfatfs.zip dan copy mkfatfs.exe ke C:\Windows\System32

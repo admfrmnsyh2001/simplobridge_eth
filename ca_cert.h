@@ -1,0 +1,32 @@
+// Mosquitto broker on VPS 31.97.221.170:8883
+// FIRMWARE_VERSION: mosquitto-tls-v3 (2026-06-01)
+//
+// CA disimpan untuk referensi / verify di laptop (openssl s_client).
+// Firmware pakai setInsecure() — lihat mqtt_link.cpp.
+// ESP32 mbedTLS gagal verify self-signed cert saat connect-by-IP
+// (leaf pin + IP-SAN hostname check).
+
+#pragma once
+
+static const char* LUCKEY_MQTT_CA = R"EOF(
+-----BEGIN CERTIFICATE-----
+MIIDOzCCAiOgAwIBAgIUO0bm/t3eKbIV8xqGaCFlNe8EW1MwDQYJKoZIhvcNAQEL
+BQAwLTEXMBUGA1UEAwwOTHVja2V5IE1RVFQgQ0ExEjAQBgNVBAoMCUx1bWJhdGVj
+aDAeFw0yNjA2MDEwODQ5MzNaFw0zNjA1MjkwODQ5MzNaMC0xFzAVBgNVBAMMDkx1
+Y2tleSBNUVRUIENBMRIwEAYDVQQKDAlMdW1iYXRlY2gwggEiMA0GCSqGSIb3DQEB
+AQUAA4IBDwAwggEKAoIBAQCsbFFmHZegmoi/aBGwXlNVbY8gcTr8mJHcAEDfMw42
+OTadD2tr2t664AWraAUhcleYp3hgZ9iZknCVvo8Hv01rydFGjC9JfHJqLQRScNQl
+C7+EdHoFmf7heKb2XegQ5vp3DOYJGm3QU+U8HbDPEsDn7Wx2CKnSCDFAf6Gq16mT
+gTwbR2gYCh0Rv1dhhl/Vs8Wli8Ubid18uOQygcxYWHs5KuICuSskf8pdPCYgLuBE
+2CEV/Oyz2sGGGy/d7A26+q0pll9B57D4J+EbeppW4/WfSBxtYPcQgBe4+a+fL6fW
+6lvcQTv8oqH8WENlUMTLmll41nX04wNX8S7sA/ze3Z4LAgMBAAGjUzBRMB0GA1Ud
+DgQWBBQh445XyY/xKyYgEzUrpg4BKLUNaDAfBgNVHSMEGDAWgBQh445XyY/xKyYg
+EzUrpg4BKLUNaDAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBAQCF
+38YH39FoD2TpoQvmsgZA5JFAwJvmIHZMOnreQ7W4mxIh8ya2zZK23iYrE66uGxLO
+saGfzD0imR/8MHj+zs3lKOGT9uUDYc76l5dxlvnpugRiaX3RsgorCYUNQ7hQFwcX
+6tTp423wIALyeDqpcTFjZIVV7rCJ997BjgOMR9hiorYP1i8om7vxbIpLf7Wdm/EX
++/F/WuKYS3E5hfkW4cEDamY1GS4zMh6d2K7ZqqgwRL2caXl1Cbyprysto5gDv/J9
+DGDdd3TDBmGnk5T4+pKnn6WCNnSviJjIcHIiQwsrmUPv+oDdKOmNvQdy8MEAcVib
+nf6KEj1OwYnqr/A4/+5a
+-----END CERTIFICATE-----
+)EOF";

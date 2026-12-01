@@ -1,0 +1,13 @@
+# ESP32-S3 N16R8 (16 MiB flash) - custom layout
+# - NVS: default size 0x5000 (20 KiB), same as Arduino default.csv
+# - factory: single app at 0x10000 (standard; upload tools align with this)
+# - ffat: 10 MiB internal FAT - label MUST be "ffat" (Arduino FFat default / format() uses this name)
+#
+# Arduino IDE: Tools -> Partition Scheme -> "Custom"
+# After partition change: Erase All Flash Before Sketch Upload recommended once.
+
+# Name,     Type, SubType, Offset,   Size,     Flags
+nvs,        data, nvs,     0x9000,   0x5000,
+phy_init,   data, phy,     0xe000,   0x1000,
+factory,    app,  factory, 0x10000,  0x5F0000,
+ffat,       data, fat,     0x600000, 0xA00000,

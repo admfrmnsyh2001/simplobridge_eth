@@ -1,0 +1,12 @@
+{
+  "mqtt_host": "31.97.221.170",
+  "mqtt_port": 8883,
+  "mqtt_user": "luckey-server",
+  "mqtt_pass": "isi-password-mqtt",
+  "gateway_id": "kost-cemara-lt1",
+  "topic_prefix": "luckey",
+  "eth_ip": "dhcp",
+  "eth_gateway": "",
+  "eth_netmask": "255.255.255.0",
+  "eth_dns": ""
+}
